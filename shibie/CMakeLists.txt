@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(shibie_marbles)
+find_package(OpenCV REQUIRED)
+include_directories(${OpenCV_INCLUDE_DIRS})
+add_executable(marble_test main1.cpp)
+target_link_libraries(marble_test ${OpenCV_LIBS})

@@ -1,0 +1,3 @@
+/home/lienyan/shibie/build1/CMakeFiles/marble_test.dir
+/home/lienyan/shibie/build1/CMakeFiles/edit_cache.dir
+/home/lienyan/shibie/build1/CMakeFiles/rebuild_cache.dir
