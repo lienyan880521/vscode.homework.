@@ -27,7 +27,7 @@ int main()
         45,
         70,
         35,
-        30,
+        5,
         80
     );
     int num=marbles.size();
