@@ -28,7 +28,7 @@ int main()
         65,   
         45,   
         30,   
-        40    //纳尼！这个霍夫圆检测牛逼，hsv的mask一直调理不好，回来调参果然是明智的，我哭惹
+        35    //纳尼！这个霍夫圆检测牛逼，hsv的mask一直调理不好，回来调参果然是明智的，我哭惹
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
@@ -38,18 +38,6 @@ int main()
         float x=marble[0];
         float y=marble[1];
         float r=marble[2];
-        //此处为ai说的增加的，但是感觉没啥意义。。。
-        Rect roi_rect(x - r, y - r, 2*r, 2*r);
-        roi_rect.x=std::max(0,roi_rect.x);
-        roi_rect.y=std::max(0,roi_rect.y);
-        Mat roi=gray(roi_rect);
-        Scalar mean_val=mean(roi);
-        int avg_gray=mean_val[0];  
-        //灰度判断    
-        if(avg_gray<130||avg_gray>235)
-        {
-            continue;
-        }
         Point center=Point(x,y);
         circle(original,center,r,Scalar(0,0,255),2);
         circle(original,center,2,Scalar(255,0,0),-1);
