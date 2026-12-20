@@ -5,16 +5,17 @@ using namespace cv;
 int main()
 {
     int i;
-    //先加载图片，看能否打开
+    //先加载图片，imread读图看能否打开
     Mat original=imread("../jpg./test3.jpg");    //original 代表原图
     if(original.empty())
     {
         cout<<"图片加载失败"<<endl;
         return -1;
     }
-    //转灰度图并模糊区噪点，防止勿识别
+    //转灰度图并模糊区噪点，防止勿识别，霍夫圆检测需要灰度图
     Mat gray;
     cvtColor(original,gray,COLOR_BGR2GRAY);
+    //高斯模糊，防止噪点干扰识别
     GaussianBlur(gray,gray,Size(7,7),0,0);
     //分存检测到的所有圆
     vector<Vec3f>marbles;        //marble:弹丸
@@ -23,15 +24,16 @@ int main()
         gray,
         marbles,
         HOUGH_GRADIENT,
-        1.2,  
-        40,  
-        65,   
-        45,   
-        30,   
-        35    //纳尼！这个霍夫圆检测牛逼，hsv的mask一直调理不好，回来调参果然是明智的，我哭惹
+        1.2,  //分辨率，一般1～1.5
+        40,   //俩圆心间最小距离，防止一个弹丸两个圆
+        65,   //控制抓边缘的灵敏度，canny边缘高阈值
+        45,   //圆心投票阈值，越小假圆越多，越大add漏检
+        30,   //最小半径
+        35    //最大半径
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
+    //循环检测出的圆，读取信息，方便花圈
     for(i=0;i<marbles.size();i++)
     {
         Vec3f marble=marbles[i];
