@@ -7,3 +7,6 @@ target_link_libraries(marble_test1 ${OpenCV_LIBS})
 
 add_executable(marble_test2 main2.cpp)
 target_link_libraries(marble_test2 ${OpenCV_LIBS})
+
+add_executable(marble_test3 main3.cpp)
+target_link_libraries(marble_test3 ${OpenCV_LIBS})
