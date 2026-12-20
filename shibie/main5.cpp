@@ -15,10 +15,9 @@ int main()
     //hsv分离
     Mat hsv,green_mask;
     cvtColor(original,hsv,COLOR_BGR2HSV);
-    Scalar lower_green=Scalar(25,35,35);
+    Scalar lower_green=Scalar(23,30,20);
     Scalar upper_green=Scalar(80,255,255);
     inRange(hsv,lower_green,upper_green,green_mask);
-    //定义形态学核
     Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(5,5));
     //闭运算，把同一珠子分散的小块连起来
     morphologyEx(green_mask,green_mask,MORPH_CLOSE,kernel);
@@ -31,11 +30,11 @@ int main()
         green_mask,
         marbles,
         HOUGH_GRADIENT,
-        1.3,  //分辨率，一般1～1.5
+        1.4,  //分辨率，一般1～1.5
         12,   //俩圆心间最小距离
         50,   //Canny边缘高阈值，控制边缘灵敏度
         18,   //圆心投票阈值，值越低假圆变多
-        25,   //最小半径
+        42,   //最小半径
         70    //最大半径，
     );
     int num=marbles.size();
