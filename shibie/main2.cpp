@@ -16,12 +16,13 @@ int main()
     Mat hsv;
     cvtColor(original,hsv,COLOR_BGR2HSV);
     //青色取值范围查询ai
-    Scalar lower_green = Scalar(80, 60, 60);
-    Scalar upper_green = Scalar(99, 255, 255);
+    Scalar lower_green = Scalar(40,10,130);
+    Scalar upper_green = Scalar(95, 110, 255);
     Mat mask;
     inRange(hsv, lower_green, upper_green,mask);
     Mat kernel = getStructuringElement(MORPH_RECT, Size(2, 2));
-    morphologyEx(mask,mask,MORPH_RECT, kernel);
+    morphologyEx(mask,mask,MORPH_CLOSE, kernel);
+    morphologyEx(mask,mask,MORPH_OPEN, kernel);
 
     //分存检测到的所有圆
     vector<Vec3f>marbles;        //marble:弹丸
