@@ -50,11 +50,11 @@ int main()
         marbles,
         HOUGH_GRADIENT,
         1.2,  
-        45,  
+        50,  
         70,   
         45,   
-        28,   
-        80    
+        30,   
+        50    
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
