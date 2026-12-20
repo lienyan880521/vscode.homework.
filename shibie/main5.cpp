@@ -12,6 +12,14 @@ int main()
         cout<<"图片加载失败"<<endl;
         return -1;
     }
+    //尝试hsv分离
+    Mat hsv, green_mask;
+    cvtColor(original,hsv, COLOR_BGR2HSV);
+    Scalar lower_green=Scalar(30,40,40);
+    Scalar upper_green=Scalar(80,255,255);
+    inRange(hsv, lower_green, upper_green, green_mask);
+    GaussianBlur(green_mask, green_mask, Size(7,7), 1.5);
+
     //转灰度图并模糊区噪点，防止勿识别，霍夫圆检测需要灰度图
     Mat gray;
     cvtColor(original,gray,COLOR_BGR2GRAY);
@@ -49,11 +57,15 @@ int main()
         cout<<"弹丸半径为"<<r<<endl;
     }
     namedWindow("原图",WINDOW_NORMAL);
-    resizeWindow("原图", 900, 600);
+    resizeWindow("原图",900,600);
     imshow ("原图",original);
     namedWindow("高斯模糊处理图",WINDOW_NORMAL);
     imshow ("高斯模糊处理图",gray);
+    namedWindow("绿色mask",WINDOW_NORMAL);
+    imshow("绿色mask",green_mask);
     waitKey(0);
+
+
 
     system("pause");
 
