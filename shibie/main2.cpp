@@ -16,29 +16,30 @@ int main()
     Mat gray;
     cvtColor(original,gray,COLOR_BGR2GRAY);
     GaussianBlur(gray,gray,Size(7,7),0,0);
+    //轮廓检测
     Mat binary;
-    threshold(gray, binary, 220, 255, THRESH_BINARY_INV);
-    vector<vector<Point>> contours;
-    findContours(binary, contours, RETR_EXTERNAL, CHAIN_APPROX_SIMPLE);
+    threshold(gray,binary,220,255,THRESH_BINARY_INV);
+    vector<vector<Point>>contours;
+    findContours(binary,contours,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
 
-    Mat mask_good = Mat::zeros(binary.size(), CV_8UC1);
+    Mat mask_good=Mat::zeros(binary.size(), CV_8UC1);
 
-    for(i = 0; i < contours.size(); i++)
+    for(i=0; i<contours.size();i++)
     {
-        double area = contourArea(contours[i]);
-        double perimeter = arcLength(contours[i], true);
+        double area=contourArea(contours[i]);
+        double perimeter=arcLength(contours[i],true);
         double circularity;
 
-        if(perimeter < 1)
+        if(perimeter<1)
         {
             continue;
         }
 
-        circularity = 4 * 3.1415 * area / (perimeter * perimeter);
+        circularity=4*3.1415*area/(perimeter*perimeter);
         // 圆形度高、面积在珠子大小范围
-        if(circularity>0.99 && area>200 &&area<300)
+        if(circularity>0.99 && area>200&&area<300)
         {
-            drawContours(mask_good, contours, i, Scalar(255), -1);
+            drawContours(mask_good,contours,i,Scalar(255),-1);
         }
     }
     //分存检测到的所有圆
@@ -51,7 +52,7 @@ int main()
         1.2,  
         45,  
         70,   
-        35,   
+        45,   
         28,   
         80    
     );
@@ -63,6 +64,17 @@ int main()
         float x=marble[0];
         float y=marble[1];
         float r=marble[2];
+        Rect roi_rect(x - r, y - r, 2*r, 2*r);
+        roi_rect.x=std::max(0,roi_rect.x);
+        roi_rect.y=std::max(0,roi_rect.y);
+        Mat roi=gray(roi_rect);
+        Scalar mean_val=mean(roi);
+        int avg_gray=mean_val[0];  
+        //灰度判断    
+        if(avg_gray<130||avg_gray>235)
+        {
+            continue;
+        }
         Point center=Point(x,y);
         circle(original,center,r,Scalar(0,0,255),2);
         circle(original,center,2,Scalar(255,0,0),-1);
