@@ -12,31 +12,48 @@ int main()
         cout<<"图片加载失败"<<endl;
         return -1;
     }
-    //hsv分离颜色
-    Mat hsv;
-    cvtColor(original,hsv,COLOR_BGR2HSV);
-    //青色取值范围查询ai
-    Scalar lower_green = Scalar(40,10,130);
-    Scalar upper_green = Scalar(95, 110, 255);
-    Mat mask;
-    inRange(hsv, lower_green, upper_green,mask);
-    Mat kernel = getStructuringElement(MORPH_RECT, Size(2, 2));
-    morphologyEx(mask,mask,MORPH_CLOSE, kernel);
-    morphologyEx(mask,mask,MORPH_OPEN, kernel);
+    //转灰度图并模糊区噪点，防止勿识别
+    Mat gray;
+    cvtColor(original,gray,COLOR_BGR2GRAY);
+    GaussianBlur(gray,gray,Size(7,7),0,0);
+    Mat binary;
+    threshold(gray, binary, 220, 255, THRESH_BINARY_INV);
+    vector<vector<Point>> contours;
+    findContours(binary, contours, RETR_EXTERNAL, CHAIN_APPROX_SIMPLE);
 
+    Mat mask_good = Mat::zeros(binary.size(), CV_8UC1);
+
+    for(i = 0; i < contours.size(); i++)
+    {
+        double area = contourArea(contours[i]);
+        double perimeter = arcLength(contours[i], true);
+        double circularity;
+
+        if(perimeter < 1)
+        {
+            continue;
+        }
+
+        circularity = 4 * 3.1415 * area / (perimeter * perimeter);
+        // 圆形度高、面积在珠子大小范围
+        if(circularity>0.99 && area>200 &&area<300)
+        {
+            drawContours(mask_good, contours, i, Scalar(255), -1);
+        }
+    }
     //分存检测到的所有圆
     vector<Vec3f>marbles;        //marble:弹丸
     //霍夫圆检测（嗯，本人是不会也没想到的，看了群里大佬的发言决定尝试一波，通过ai和相关视频，大致了解了其不同参数的含义，大致清除了检测原理）
     HoughCircles(
-        mask,
+        gray,
         marbles,
         HOUGH_GRADIENT,
-        1.2,
-        45,
-        70,
-        35,
-        28,
-        80
+        1.2,  
+        45,  
+        70,   
+        35,   
+        28,   
+        80    
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
@@ -55,7 +72,7 @@ int main()
         cout<<"弹丸半径为"<<r<<endl;
     }
     imshow ("原图",original);
-    imshow ("高斯模糊处理图",mask);
+    imshow ("高斯模糊处理图",gray);
     waitKey(0);
 
     system("pause");
