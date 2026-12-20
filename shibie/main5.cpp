@@ -15,8 +15,8 @@ int main()
     //尝试hsv分离小球
     Mat hsv,green_mask;
     cvtColor(original,hsv,COLOR_BGR2HSV);
-    Scalar lower_green=Scalar(35,60,60);
-    Scalar upper_green=Scalar(75,255,255);
+    Scalar lower_green=Scalar(25,50,50);
+    Scalar upper_green=Scalar(60,255,255);
     inRange(hsv,lower_green,upper_green,green_mask);
     //形态学，补洞，去掉噪点
     Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(7,7));
