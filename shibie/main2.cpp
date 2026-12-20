@@ -16,27 +16,6 @@ int main()
     Mat gray;
     cvtColor(original,gray,COLOR_BGR2GRAY);
     GaussianBlur(gray,gray,Size(7,7),0,0);
-    Mat binary;
-    threshold(gray,binary,220,255,THRESH_BINARY_INV);
-    //轮廓检测
-    vector<vector<Point>>contours;
-    findContours(binary,contours,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
-    Mat mask_good=Mat::zeros(binary.size(), CV_8UC1);
-    for(i=0;i<contours.size();i++)
-    {
-        double area=contourArea(contours[i]);
-        double perimeter=arcLength(contours[i],true);
-        double circularity;
-        if(perimeter<1)
-        {
-            continue;
-        }
-        // 圆形度高、面积在珠子大小范围
-        if(circularity>0.99 && area>200&&area<300)
-        {
-            drawContours(mask_good,contours,i,Scalar(255),-1);
-        }
-    }
     //分存检测到的所有圆
     vector<Vec3f>marbles;        //marble:弹丸
     //霍夫圆检测（嗯，本人是不会也没想到的，看了群里大佬的发言决定尝试一波，通过ai和相关视频，大致了解了其不同参数的含义，大致清除了检测原理）
