@@ -16,26 +16,21 @@ int main()
     Mat gray;
     cvtColor(original,gray,COLOR_BGR2GRAY);
     GaussianBlur(gray,gray,Size(7,7),0,0);
-    //轮廓检测
     Mat binary;
     threshold(gray,binary,220,255,THRESH_BINARY_INV);
+    //轮廓检测
     vector<vector<Point>>contours;
     findContours(binary,contours,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
-
     Mat mask_good=Mat::zeros(binary.size(), CV_8UC1);
-
-    for(i=0; i<contours.size();i++)
+    for(i=0;i<contours.size();i++)
     {
         double area=contourArea(contours[i]);
         double perimeter=arcLength(contours[i],true);
         double circularity;
-
         if(perimeter<1)
         {
             continue;
         }
-
-        circularity=4*3.1415*area/(perimeter*perimeter);
         // 圆形度高、面积在珠子大小范围
         if(circularity>0.99 && area>200&&area<300)
         {
@@ -50,11 +45,11 @@ int main()
         marbles,
         HOUGH_GRADIENT,
         1.2,  
-        50,  
-        70,   
+        40,  
+        65,   
         45,   
         30,   
-        50    
+        40    //纳尼！这个霍夫圆检测牛逼，hsv的mask一直调理不好，回来调参果然是明智的，我哭惹
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
@@ -64,6 +59,7 @@ int main()
         float x=marble[0];
         float y=marble[1];
         float r=marble[2];
+        //此处为ai说的增加的，但是感觉没啥意义。。。
         Rect roi_rect(x - r, y - r, 2*r, 2*r);
         roi_rect.x=std::max(0,roi_rect.x);
         roi_rect.y=std::max(0,roi_rect.y);
