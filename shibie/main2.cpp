@@ -12,15 +12,22 @@ int main()
         cout<<"图片加载失败"<<endl;
         return -1;
     }
-    //转灰度图并模糊区噪点，防止勿识别
-    Mat gray;
-    cvtColor(original,gray,COLOR_BGR2GRAY);
-    GaussianBlur(gray,gray,Size(7,7),0,0);
+    //hsv分离颜色
+    Mat hsv;
+    cvtColor(original,hsv,COLOR_BGR2HSV);
+    //青色取值范围查询ai
+    Scalar lower_green = Scalar(80, 60, 60);
+    Scalar upper_green = Scalar(99, 255, 255);
+    Mat mask;
+    inRange(hsv, lower_green, upper_green,mask);
+    Mat kernel = getStructuringElement(MORPH_RECT, Size(2, 2));
+    morphologyEx(mask,mask,MORPH_RECT, kernel);
+
     //分存检测到的所有圆
     vector<Vec3f>marbles;        //marble:弹丸
     //霍夫圆检测（嗯，本人是不会也没想到的，看了群里大佬的发言决定尝试一波，通过ai和相关视频，大致了解了其不同参数的含义，大致清除了检测原理）
     HoughCircles(
-        gray,
+        mask,
         marbles,
         HOUGH_GRADIENT,
         1.2,
@@ -47,7 +54,7 @@ int main()
         cout<<"弹丸半径为"<<r<<endl;
     }
     imshow ("原图",original);
-    imshow ("高斯模糊处理图",gray);
+    imshow ("高斯模糊处理图",mask);
     waitKey(0);
 
     system("pause");
