@@ -48,7 +48,10 @@ int main()
         cout<<"圆心y为"<<y<<endl;
         cout<<"弹丸半径为"<<r<<endl;
     }
+    namedWindow("原图",WINDOW_NORMAL);
+    resizeWindow("原图", 900, 600);
     imshow ("原图",original);
+    namedWindow("高斯模糊处理图",WINDOW_NORMAL);
     imshow ("高斯模糊处理图",gray);
     waitKey(0);
 

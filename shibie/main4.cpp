@@ -28,8 +28,8 @@ int main()
         25,   //俩圆心间最小距离，防止一个弹丸两个圆
         58,   //控制抓边缘的灵敏度，canny边缘高阈值
         42,   //圆心投票阈值，越小假圆越多，越大add漏检
-        21,   //最小半径
-        35   //最大半径
+        28,   //最小半径
+        35    //最大半径
     );
     int num=marbles.size();
     cout<<"识别到的弹丸数量="<<num<<endl;
@@ -48,7 +48,10 @@ int main()
         cout<<"圆心y为"<<y<<endl;
         cout<<"弹丸半径为"<<r<<endl;
     }
+    namedWindow("原图",WINDOW_NORMAL);
+    resizeWindow("原图", 900, 600);
     imshow ("原图",original);
+    namedWindow("高斯模糊处理图",WINDOW_NORMAL);
     imshow ("高斯模糊处理图",gray);
     waitKey(0);
 
